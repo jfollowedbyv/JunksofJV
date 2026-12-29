@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 3: Arc | Benaka Infrasolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Concept 3: the logo's swoosh cuts the page in two. Rule: interactive = pill, photo edge = the arc. */
+  :root { --font: "Outfit", system-ui, sans-serif; --r: 999px; --bg: #f7f8fb; }
+
+  .hero { min-height: calc(100dvh - var(--nav-h)); display: grid; grid-template-rows: auto 1fr; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(28px, 5vw, 80px); align-items: end; padding-top: clamp(20px, 3.5vw, 48px); padding-bottom: clamp(20px, 2.4vw, 32px); }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(48px, 7vw, 116px); line-height: .95; letter-spacing: -.045em; color: var(--navy); }
+  .cycle { display: inline-grid; height: 1.04em; overflow: hidden; vertical-align: bottom; color: var(--orange); }
+  .cycle span { display: block; height: 1.04em; line-height: 1.04; }
+  .side { display: grid; gap: 22px; padding-bottom: .6em; }
+  .lead { margin: 0; font-size: clamp(17px, 1.3vw, 19px); color: var(--ink-2); max-width: 36ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .stage { position: relative; min-height: 300px; isolation: isolate; }
+  .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -1; }
+  .stage .curve { position: absolute; left: 0; top: -1px; width: 100%; height: 62%; }
+  .stage .curve .mask { fill: var(--bg); }
+  .stage .curve .arc { fill: url(#arcfill); }
+  .badge { position: absolute; left: 74%; top: 6%; width: clamp(120px, 12vw, 172px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--paper); box-shadow: 0 22px 50px -24px rgba(15,45,107,.45); display: grid; place-items: center; }
+  .badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .badge text { font: 600 10.5px var(--font); letter-spacing: .22em; fill: var(--navy); }
+  .badge img { width: 44%; height: auto; }
+
+  /* motion: words cycle Build / Develop / Grow (the brand line); the arc sweeps in; the badge turns slowly */
+  @media (prefers-reduced-motion: no-preference) {
+    .cycle span { animation: cycle 7.5s var(--ease) infinite; }
+    @keyframes cycle { 0%, 26% { transform: translateY(0); } 33%, 59% { transform: translateY(-100%); } 66%, 92% { transform: translateY(-200%); } 100% { transform: translateY(-300%); } }
+    .badge svg { animation: spin 24s linear infinite; }
+    @keyframes spin { to { rotate: 360deg; } }
+    .arc { clip-path: inset(0 100% 0 0); animation: sweep 1.3s var(--ease) .5s forwards; }
+    @keyframes sweep { to { clip-path: inset(0 0 0 0); } }
+    .stage > img { scale: 1.08; animation: settle 1.8s var(--ease) forwards; }
+    @keyframes settle { to { scale: 1; } }
+    .top > * { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--d) * .12s); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .cycle span:not(:first-child) { display: none; } }
+
+  @media (max-width: 960px) {
+    .top { grid-template-columns: 1fr; }
+    .side { padding-bottom: 0; }
+    .stage { min-height: 360px; }
+    .badge { left: auto; right: 6%; translate: 0 0; top: 2%; }
+  }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Benaka Infrasolutions home"><img src="../assets/img/infra-logo.png" alt="Benaka Infrasolutions" width="1733" height="499"></a>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">About Us</a><a href="#">Our Service</a><a href="#">Our Work</a><a href="#">Clientele</a><a href="#">Contact Us</a></nav>
+    <a class="btn btn--sm" href="#">Get a quote</a>
+    <button class="menu" aria-label="Menu"><i class="ph ph-list"></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="top wrap">
+      <h1 style="--d:1">One partner to <span class="cycle" aria-hidden="true"><span>build.</span><span>develop.</span><span>grow.</span><span>build.</span></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">build, develop and grow.</span></h1>
+      <div class="side">
+        <p class="lead" style="--d:2">Electrical and IT infrastructure for Bengaluru's homes, offices, hotels and factories, from first drawing to handover.</p>
+        <div class="ctas" style="--d:3">
+          <a class="btn btn--orange" href="#">Get a quote <i class="ph ph-arrow-right"></i></a>
+          <a class="btn btn--ghost" href="#">View services</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <img src="../assets/img/warehouse-lighting.webp" alt="Warehouse lit with high-bay LED fittings">
+      <svg class="curve" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="arcfill" x1="0" x2="1"><stop offset="0" stop-color="#ff6a13"/><stop offset=".6" stop-color="#f47a1f"/><stop offset="1" stop-color="#f9a03f"/></linearGradient></defs>
+        <path class="mask" d="M0 0 H1000 V36 C 700 66, 330 188, 0 292 Z"/>
+        <path class="arc" d="M0 292 C 330 188, 700 66, 1000 36 L1000 40 C 700 98, 330 232, 0 300 Z"/>
+      </svg>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><text><textPath href="#ring">BUILD • DEVELOP • GROW • SINCE 2004 •</textPath></text></svg>
+        <img src="../assets/img/infra-mark.png" alt="">
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="switcher" aria-label="Concepts"></nav>
+<script src="switcher.js"></script>
+</body>
+</html>

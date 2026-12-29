@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 1: Blueprint | Benaka Infrasolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Concept 1: the hero is an engineering drawing sheet. Sharp corners everywhere (--r: 0). */
+  :root { --font: "Archivo", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; --r: 0px; --bg: #f3f6fb; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(15,45,107,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,45,107,.07) 1px, transparent 1px),
+      linear-gradient(rgba(15,45,107,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,45,107,.035) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  .head { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+
+  .sheet { position: relative; margin: 0 var(--gut) var(--gut); min-height: calc(100dvh - var(--nav-h) - var(--gut)); border: 1.5px solid rgba(15,45,107,.28); background: rgba(255,255,255,.55); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 64px) clamp(28px, 3vw, 44px); }
+  /* ruler ticks on the top and left edges of the sheet */
+  .sheet::before, .sheet::after { content: ""; position: absolute; pointer-events: none; }
+  .sheet::before { top: 0; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(15,45,107,.45) 0 1px, transparent 1px 120px) top / 100% 12px no-repeat, repeating-linear-gradient(90deg, rgba(15,45,107,.3) 0 1px, transparent 1px 24px) top / 100% 6px no-repeat; }
+  .sheet::after { top: 0; bottom: 0; left: 0; width: 12px; background: repeating-linear-gradient(180deg, rgba(15,45,107,.45) 0 1px, transparent 1px 120px) left / 12px 100% no-repeat, repeating-linear-gradient(180deg, rgba(15,45,107,.3) 0 1px, transparent 1px 24px) left / 6px 100% no-repeat; }
+
+  .copy { display: grid; gap: 28px; align-content: center; padding-left: 8px; }
+  .dim { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 360px; color: var(--navy); font: 600 12.5px/1 var(--mono); letter-spacing: .14em; }
+  .dim::before, .dim::after { content: ""; height: 11px; border-inline: 1.5px solid var(--navy); background: linear-gradient(var(--navy), var(--navy)) center / 100% 1.5px no-repeat; }
+  h1 { margin: 0; font-weight: 800; font-stretch: 112%; font-variation-settings: "wdth" 112; font-size: clamp(38px, 4.3vw, 66px); line-height: 1; letter-spacing: -.025em; color: var(--navy); text-wrap: balance; }
+  h1 .o { color: var(--orange); }
+  @media (min-width: 961px) { h1 .l { display: block; white-space: nowrap; } }
+  .lead { margin: 0; font-size: clamp(17px, 1.35vw, 20px); color: var(--ink-2); max-width: 44ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .drawing { position: relative; display: grid; gap: 14px; }
+  .drawing svg { width: 100%; height: auto; overflow: visible; }
+  .ln { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round; }
+  .ln-thin { fill: none; stroke: rgba(15,45,107,.55); stroke-width: 1; }
+  .win { fill: rgba(26,79,174,.08); stroke: rgba(15,45,107,.6); stroke-width: 1; }
+  .run { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-dasharray: 7 5; }
+  .net { fill: none; stroke: var(--navy-2); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+  .lead-ln { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+  .tag { font: 500 12.5px var(--mono); fill: var(--ink); letter-spacing: .02em; }
+  .tag-o { fill: var(--orange-ink); font-weight: 600; }
+  .dot { fill: var(--orange); }
+
+  .titleblock { display: grid; grid-template-columns: auto 1fr 1fr; border: 1.5px solid rgba(15,45,107,.35); background: var(--paper); font-size: 14px; }
+  .titleblock > * { padding: 12px 16px; border-left: 1px solid var(--line); display: grid; align-content: center; gap: 2px; }
+  .titleblock > :first-child { border-left: 0; }
+  .titleblock img { height: 34px; width: auto; }
+  .titleblock small { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .titleblock a { font-weight: 700; color: var(--navy); font-size: 17px; }
+  .titleblock a:hover { color: var(--orange-ink); }
+
+  /* motion: the drawing plots itself, line by line */
+  @media (prefers-reduced-motion: no-preference) {
+    .plot { stroke-dasharray: 1; stroke-dashoffset: 1; animation: plot 1.6s var(--ease) forwards; animation-delay: var(--t, 0s); }
+    .run.plot, .net.plot { stroke-dasharray: 1; }
+    .fade { opacity: 0; animation: fade .7s ease forwards; animation-delay: var(--t, 0s); }
+    .rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; animation-delay: var(--t, 0s); }
+    @keyframes plot { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .run-live { animation: march 1.2s linear infinite; animation-delay: 3.2s; }
+    @keyframes march { to { stroke-dashoffset: -24; } }
+  }
+
+  @media (max-width: 960px) {
+    .sheet { grid-template-columns: 1fr; padding-top: 44px; }
+    .titleblock { grid-template-columns: auto 1fr; }
+    .titleblock > :last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) { .sheet { margin-inline: 12px; } .tag { font-size: 15px; } }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Benaka Infrasolutions home"><img src="../assets/img/infra-logo.png" alt="Benaka Infrasolutions" width="1733" height="499"></a>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">About Us</a><a href="#">Our Service</a><a href="#">Our Work</a><a href="#">Clientele</a><a href="#">Contact Us</a></nav>
+    <a class="btn btn--sm" href="#">Get a quote</a>
+    <button class="menu" aria-label="Menu"><i class="ph ph-list"></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="sheet">
+    <div class="copy">
+      <div class="dim rise" style="--t:.1s">SINCE 2004</div>
+      <h1 class="rise" style="--t:.2s"><span class="l">Built to drawing.</span> <span class="l">Delivered to spec<span class="o">.</span></span></h1>
+      <p class="lead rise" style="--t:.35s">Electrical, IT and infrastructure contracting for homes, offices, hotels and factories across Bengaluru.</p>
+      <div class="ctas rise" style="--t:.5s">
+        <a class="btn btn--orange" href="#">Get a quote <i class="ph ph-arrow-right"></i></a>
+        <a class="btn btn--ghost" href="#">View services</a>
+      </div>
+    </div>
+
+    <div class="drawing">
+      <svg viewBox="0 0 640 600" role="img" aria-label="Elevation drawing of a building showing power, lighting, network and HVAC runs">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(15,45,107,.35)" stroke-width="1"/></pattern>
+          <clipPath id="detail"><circle cx="80" cy="438" r="68"/></clipPath>
+        </defs>
+
+        <!-- ground -->
+        <rect class="fade" style="--t:1.4s" x="150" y="540" width="470" height="16" fill="url(#hatch)"/>
+        <path class="ln plot" pathLength="1" style="--t:.3s" d="M150 540 H620"/>
+
+        <!-- tower + annex outlines -->
+        <path class="ln plot" pathLength="1" style="--t:.45s" d="M170 540 V122 H390 V540"/>
+        <path class="ln plot" pathLength="1" style="--t:.6s" d="M164 122 V112 H396 V122"/>
+        <path class="ln plot" pathLength="1" style="--t:.75s" d="M390 330 H566 V540"/>
+        <path class="ln plot" pathLength="1" style="--t:.9s" d="M300 112 V90 H362 V112 M314 90 V84 H348 V90"/>
+        <!-- floor lines -->
+        <path class="ln-thin plot" pathLength="1" style="--t:1s" d="M170 182 H390 M170 242 H390 M170 302 H390 M170 362 H390 M170 422 H390 M170 482 H390 M390 400 H566 M390 470 H566"/>
+
+        <!-- windows -->
+        <g class="fade" style="--t:1.3s">
+          <g id="row"><rect class="win" x="196" y="140" width="34" height="26"/><rect class="win" x="248" y="140" width="34" height="26"/><rect class="win" x="300" y="140" width="34" height="26"/><rect class="win" x="342" y="140" width="28" height="26"/></g>
+          <use href="#row" y="60"/><use href="#row" y="120"/><use href="#row" y="180"/><use href="#row" y="240"/><use href="#row" y="300"/>
+          <rect class="win" x="408" y="350" width="34" height="26"/><rect class="win" x="460" y="350" width="34" height="26"/><rect class="win" x="512" y="350" width="34" height="26"/>
+          <rect class="win" x="408" y="420" width="34" height="26"/><rect class="win" x="460" y="420" width="34" height="26"/><rect class="win" x="512" y="420" width="34" height="26"/>
+          <rect class="ln" x="262" y="498" width="44" height="42"/>
+        </g>
+
+        <!-- services: power riser + branches (orange), network (blue) -->
+        <rect class="fade" style="--t:1.8s" x="176" y="500" width="22" height="32" fill="#fff" stroke="#f47a1f" stroke-width="2"/>
+        <path class="run plot" pathLength="1" style="--t:1.9s" d="M187 500 V136"/>
+        <path class="run run-live" d="M187 176 H380 M187 236 H380 M187 296 H380 M187 356 H380 M187 416 H380 M187 476 H380"/>
+        <path class="net plot" pathLength="1" style="--t:2.2s" d="M398 344 H556 V460 H398"/>
+
+        <!-- callouts -->
+        <g class="fade" style="--t:2.5s">
+          <circle class="dot" cx="331" cy="90" r="4"/><path class="lead-ln" d="M331 90 L352 44 H430"/><text class="tag" x="436" y="48">HVAC wiring</text>
+          <circle class="dot" cx="213" cy="153" r="4"/><path class="lead-ln" d="M213 153 L150 92 H40"/><text class="tag" x="40" y="84">Lighting layout</text>
+          <circle class="dot" cx="187" cy="296" r="4"/><path class="lead-ln" d="M187 296 L150 266 H30"/><text class="tag" x="30" y="258">Power distribution</text>
+          <circle class="dot" cx="556" cy="400" r="4"/><path class="lead-ln" d="M556 400 L588 306 H468"/><text class="tag" x="468" y="298">Network cabling</text>
+        </g>
+
+        <!-- detail A: real panel room photo -->
+        <g class="fade" style="--t:2.8s">
+          <image href="../assets/img/switchgear.webp" x="-20" y="370" width="200" height="134" preserveAspectRatio="xMidYMid slice" clip-path="url(#detail)"/>
+          <circle cx="80" cy="438" r="68" fill="none" stroke="#0f2d6b" stroke-width="1.6"/>
+          <circle cx="80" cy="438" r="76" fill="none" stroke="#0f2d6b" stroke-width="1" stroke-dasharray="3 4"/>
+          <path class="lead-ln" d="M150 466 L176 512"/>
+          <text class="tag tag-o" x="30" y="534">DETAIL A</text><text class="tag" x="30" y="552">LT panel room</text>
+        </g>
+
+        <!-- overall dimension -->
+        <g class="fade" style="--t:2.6s">
+          <path class="ln-thin" d="M170 580 H566 M170 572 V588 M566 572 V588"/>
+          <rect x="296" y="571" width="148" height="18" fill="#f8fafd"/>
+          <text class="tag" x="370" y="584" text-anchor="middle">Design to handover</text>
+        </g>
+      </svg>
+
+      <div class="titleblock rise" style="--t:.9s">
+        <div><img src="../assets/img/infra-mark.png" alt="" width="623" height="493"></div>
+        <div><small>Call</small><a href="tel:+919945009694">99450 09694</a></div>
+        <div><small>Open</small><span>Mon to Sat, 9:30 AM to 6 PM</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="switcher" aria-label="Concepts"></nav>
+<script src="switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 7: Panel | Benaka Infrasolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Concept 7: "Panel". The hero is laid out like a distribution board: a bento of tiles with a live row of
+     circuit breakers. Forest green and indicator-LED mint. Rule: all-soft, tiles 22px, buttons 14px. */
+  :root {
+    --font: "Instrument Sans", system-ui, sans-serif; --display: "Unbounded", var(--font);
+    --navy: #0d3326; --orange: #3ddc97; --orange-ink: #0a7a4c;
+    --ink: #0b2a20; --ink-2: #44574f; --ink-3: #66776f;
+    --bg: #e9eeea; --line: rgba(13,51,38,.13); --r: 14px; --tile: 22px;
+  }
+  .btn:hover { background: #082219; }
+  .btn--orange { color: #06281b; }
+  .btn--orange:hover { background: #5ce6aa; }
+  .switcher { background: #0d3326; }
+  .switcher a[aria-current] { color: #06281b; }
+
+  .board { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .78fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; height: max(660px, calc(100dvh - var(--nav-h) - 28px)); padding-bottom: 28px; }
+  .tile { position: relative; border-radius: var(--tile); overflow: hidden; background: var(--paper); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+
+  .intro { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(26px, 3vw, 48px); }
+  .tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #e3f7ec; color: var(--orange-ink); font-size: 14px; font-weight: 600; }
+  .tag i { font-size: 17px; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(34px, 3.9vw, 62px); line-height: 1.08; letter-spacing: -.035em; color: var(--navy); }
+  h1 span { display: block; }
+  h1 em { font-style: normal; color: var(--orange-ink); }
+  .lead { margin: 0; font-size: clamp(16.5px, 1.25vw, 19px); color: var(--ink-2); max-width: 40ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bottom { display: grid; gap: 26px; }
+
+  .photo-a { grid-row: 1 / 3; }
+  .stat { background: var(--navy); color: #d6e6dd; padding: clamp(22px, 2.2vw, 32px); display: flex; flex-direction: column; justify-content: space-between; }
+  .stat b { display: block; margin-bottom: 10px; font-family: var(--display); font-size: clamp(54px, 5.4vw, 88px); line-height: .9; letter-spacing: -.05em; color: var(--orange); font-weight: 600; }
+  .stat small { font-size: 15.5px; line-height: 1.4; }
+  .stat i { font-size: 26px; color: var(--orange); }
+
+  /* the distribution board */
+  .panel { grid-column: 1 / -1; background: var(--navy); color: #fff; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 3vw, 48px); padding: 20px clamp(20px, 2.4vw, 34px); }
+  .status { display: grid; gap: 4px; min-width: 170px; }
+  .status small { color: #9fbcae; font-size: 13.5px; }
+  .status b { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+  .status b::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(61,220,151,.2); }
+  .breakers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .mcb { display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 10px; border: 0; border-radius: 16px; background: rgba(255,255,255,.05); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .3s; }
+  .mcb:hover { background: rgba(255,255,255,.1); }
+  .body { position: relative; flex-shrink: 0; width: 40px; height: 66px; border-radius: 9px; background: #dfe8e3; display: grid; place-items: center; }
+  .slot { position: relative; width: 18px; height: 40px; border-radius: 5px; background: #2b4a3e; }
+  .lever { position: absolute; left: 2px; right: 2px; top: 2px; height: 18px; border-radius: 4px; background: var(--orange); transition: transform .45s var(--ease), background .3s; }
+  .led { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px rgba(61,220,151,.25); transition: background .3s, box-shadow .3s; }
+  .mcb span:last-child { display: grid; gap: 2px; min-width: 0; }
+  .mcb strong { font-size: 15.5px; font-weight: 600; }
+  .mcb small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: #9fbcae; }
+  .mcb[aria-pressed="false"] .lever { transform: translateY(18px); background: #f4f7f5; }
+  .mcb[aria-pressed="false"] .led { background: #5c7268; box-shadow: none; }
+  .mcb[aria-pressed="false"] strong { color: #9fbcae; }
+  .panel.partial .status b::before { background: #f4b740; box-shadow: 0 0 0 4px rgba(244,183,64,.2); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile { animation: rise .9s var(--ease) both; animation-delay: calc(var(--i) * 80ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+  }
+
+  @media (max-width: 1180px) { .breakers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .panel { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) {
+    .board { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .intro { grid-column: 1 / -1; grid-row: auto; }
+    .photo-a { grid-column: 1 / -1; grid-row: auto; height: 320px; }
+    .stat, .photo-b { height: 220px; }
+    .breakers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) { .breakers { grid-template-columns: 1fr; } .stat, .photo-b { height: 190px; } .stat b { font-size: 48px; } }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Benaka Infrasolutions home"><img src="../assets/img/infra-logo-panel.png" alt="Benaka Infrasolutions" width="1733" height="499"></a>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">About Us</a><a href="#">Our Service</a><a href="#">Our Work</a><a href="#">Clientele</a><a href="#">Contact Us</a></nav>
+    <a class="btn btn--sm" href="#">Get a quote</a>
+    <button class="menu" aria-label="Menu"><i class="ph ph-list"></i></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="board" aria-label="Benaka Infrasolutions">
+    <div class="tile intro" style="--i:0">
+      <span class="tag"><i class="ph ph-seal-check"></i>Licensed electrical contractor</span>
+      <div class="bottom">
+        <h1><span>One team.</span> <span><em>Every</em> circuit.</span></h1>
+        <p class="lead">Electrical, IT and infrastructure contracting for Bengaluru homes, offices, hotels and factories since 2004.</p>
+        <div class="ctas">
+          <a class="btn btn--orange" href="#">Get a quote <i class="ph ph-arrow-right"></i></a>
+          <a class="btn btn--ghost" href="tel:+919945009694"><i class="ph ph-phone"></i> Call 99450 09694</a>
+        </div>
+      </div>
+    </div>
+    <div class="tile photo-a" style="--i:1"><img src="../assets/img/hero-panel.webp" alt="Electrician wiring a distribution panel"></div>
+    <div class="tile stat" style="--i:2"><i class="ph ph-lightning"></i><div><b>20+</b><small>years wiring Bengaluru,<br>since 2004</small></div></div>
+    <div class="tile photo-b" style="--i:3"><img src="../assets/img/network-rack.webp" alt="Structured cabling in a network rack"></div>
+
+    <div class="tile panel" style="--i:4">
+      <div class="status"><small>Our services</small><b aria-live="polite"><span><span id="live">5 of 5</span> circuits live</span></b></div>
+      <div class="breakers">
+        <button class="mcb" type="button" aria-pressed="true"><span class="body"><span class="slot"><span class="lever"></span></span><span class="led"></span></span><span><strong>Power</strong><small>LT panels</small></span></button>
+        <button class="mcb" type="button" aria-pressed="true"><span class="body"><span class="slot"><span class="lever"></span></span><span class="led"></span></span><span><strong>Lighting</strong><small>Indoor, outdoor</small></span></button>
+        <button class="mcb" type="button" aria-pressed="true"><span class="body"><span class="slot"><span class="lever"></span></span><span class="led"></span></span><span><strong>Networking</strong><small>Racks, cabling</small></span></button>
+        <button class="mcb" type="button" aria-pressed="true"><span class="body"><span class="slot"><span class="lever"></span></span><span class="led"></span></span><span><strong>HVAC wiring</strong><small>Controls, power</small></span></button>
+        <button class="mcb" type="button" aria-pressed="true"><span class="body"><span class="slot"><span class="lever"></span></span><span class="led"></span></span><span><strong>Maintenance</strong><small>Repairs, upkeep</small></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="switcher" aria-label="Concepts"></nav>
+<script src="switcher.js"></script>
+<script>
+  // Breakers: the board powers up one circuit at a time on load (skipped for reduced motion); click to flip one.
+  const panel = document.querySelector(".panel"), live = document.getElementById("live"), mcbs = [...panel.querySelectorAll(".mcb")];
+  const count = () => { const on = mcbs.filter(m => m.getAttribute("aria-pressed") === "true").length; live.textContent = `${on} of ${mcbs.length}`; panel.classList.toggle("partial", on < mcbs.length); };
+  const set = (m, on) => { m.setAttribute("aria-pressed", on); count(); };
+  mcbs.forEach(m => m.addEventListener("click", () => set(m, m.getAttribute("aria-pressed") !== "true")));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { mcbs.forEach(m => set(m, false)); mcbs.forEach((m, i) => setTimeout(() => set(m, true), 900 + i * 220)); }
+</script>
+</body>
+</html>
